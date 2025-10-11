@@ -19,11 +19,11 @@ export class D4SeoCdkStack extends cdk.Stack {
       timeout: cdk.Duration.seconds(20),
       memorySize: 512,
       environment: {
-        DATAFORSEO_BASE: "https://sandbox.dataforseo.com", // prod: https://api.dataforseo.com
+        DATAFORSEO_BASE: "https://api.dataforseo.com", // prod: https://api.dataforseo.com
+        //sandbox:"https://sandbox.dataforseo.com"
       },
     });
 
-    // ---- OpenAPI as S3 Asset ----
     const apiDefinitionAsset = new Asset(this, "ApiDefinitionAsset", {
       path: path.join(__dirname, "../openapi/openapi.yaml"),
     });
@@ -34,7 +34,7 @@ export class D4SeoCdkStack extends cdk.Stack {
       apiIntegrations: [
         {
           id: "SearchVolumeHandler",
-          existingLambdaObj: fn, // map placeholder to this function
+          existingLambdaObj: fn,
         },
       ],
       // Optional: override API GW defaults (edge-optimized, logging, tracing) – see docs
